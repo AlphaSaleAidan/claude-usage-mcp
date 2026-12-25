@@ -49,9 +49,11 @@ Restart Claude Code and try:
 | Tool | What it does |
 |---|---|
 | `get_usage` | Session (5-hour) %, weekly %, per-model weekly caps, and time until each resets |
-| `budget_start` | Start a budget for a project: the max % of your weekly limit it may use |
+| `budget_start` | Start a budget for a project: the max % of your weekly limit it may use. Add `model` to track one model's own weekly cap |
 | `budget_check` | How much of the budget is used and left, with a status: `OK`, `LOW`, or `OVER_BUDGET` |
 | `budget_end` | Delete a budget |
+
+If the usage service is busy, `get_usage` gives the last good numbers with their age in minutes (`stale_min`).
 
 `get_usage` returns:
 
