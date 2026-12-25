@@ -31,10 +31,11 @@ export async function fetchUsage() {
   let c = null;
   try { c = JSON.parse(readFileSync(CACHE, 'utf8')); } catch {}
   if (c && Date.now() - c.at < CACHE_MS) return c.data;
+  const auth = `Bearer ${token()}`; // outside the try: "not logged in" must reach the user as is
   let res;
   try {
     res = await fetch('https://api.anthropic.com/api/oauth/usage', {
-      headers: { Authorization: `Bearer ${token()}`, 'anthropic-beta': 'oauth-2025-04-20', 'User-Agent': 'claude-usage-mcp' },
+      headers: { Authorization: auth, 'anthropic-beta': 'oauth-2025-04-20', 'User-Agent': 'claude-usage-mcp' },
     });
   } catch (e) { res = { ok: false, status: 0 }; }
   if (res.status === 401) throw new Error('Login token expired. Run any `claude` command once to refresh it, then retry.');

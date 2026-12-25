@@ -14,3 +14,7 @@ assert.equal(u.seven_day.utilization, 45); assert.equal(u.stale_min, 10);
 writeFileSync(join(d, 'usage-cache.json'), '');   // no saved numbers: a clear error, not a crash
 await assert.rejects(fetchUsage(), /429 and there are no saved numbers/);
 console.log('ok 429 -> last good numbers, marked stale');
+if (process.platform !== "darwin") {   // not logged in: say so (macOS would look in the keychain)
+  writeFileSync(join(d, ".credentials.json"), "{}"); delete process.env.CLAUDE_OAUTH_TOKEN;
+  await assert.rejects(fetchUsage(), /No Claude login found/);
+}
