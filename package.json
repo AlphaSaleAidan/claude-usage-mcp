@@ -11,7 +11,7 @@
     "assets"
   ],
   "scripts": {
-    "test": "node test.mjs"
+    "test": "node test.mjs && node test-429.mjs"
   },
   "engines": {
     "node": ">=18"
